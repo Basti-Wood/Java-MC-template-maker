@@ -1,0 +1,20 @@
+plugins {
+    id 'java'
+}
+
+base.archivesName = '@ID@'
+java.toolchain.languageVersion = JavaLanguageVersion.of(@JAVA@)
+
+repositories {
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:@PAPER@'
+}
+
+processResources {
+    def v = project.version
+    inputs.property 'version', v
+    filesMatching('plugin.yml') { expand version: v }
+}

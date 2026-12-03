@@ -1,0 +1,23 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+base.archivesName = '@ID@'
+java.toolchain.languageVersion = JavaLanguageVersion.of(@JAVA@)
+
+neoForge {
+    version = '@NEOFORGE@'
+    runs {
+        client { client() }
+        server { server() }
+    }
+    mods {
+        '@ID@' { sourceSet sourceSets.main }
+    }
+}
+
+processResources {
+    def v = project.version
+    inputs.property 'version', v
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: v }
+}
