@@ -1,0 +1,1 @@
+# Java-MC-template-maker
