@@ -1,0 +1,19 @@
+plugins {
+    id '@LOOM@' version '1.19-SNAPSHOT'
+}
+
+base.archivesName = '@ID@'
+java.toolchain.languageVersion = JavaLanguageVersion.of(@JAVA@)
+
+dependencies {
+    minecraft 'com.mojang:minecraft:@MC@'
+    @MAPPINGS@
+    @IMPL@ 'net.fabricmc:fabric-loader:@LOADER@'
+    @IMPL@ 'net.fabricmc.fabric-api:fabric-api:@FAPI@'
+}
+
+processResources {
+    def v = project.version
+    inputs.property 'version', v
+    filesMatching('fabric.mod.json') { expand version: v }
+}

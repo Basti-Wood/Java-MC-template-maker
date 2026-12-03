@@ -1,0 +1,4 @@
+name: @ID@
+version: '${version}'
+main: @PACKAGE@.Main
+api-version: '@MC@'
